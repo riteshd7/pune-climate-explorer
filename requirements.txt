@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+psycopg[binary]
+pandas
+xarray
+netCDF4
+scikit-learn
