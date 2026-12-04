@@ -59,11 +59,15 @@ def main():
     ridge = make_pipeline(preprocessing, Ridge(alpha=1.0))
     ridge.fit(train[features], train["era5_temperature_c"])
 
+    monthly_era5_mean = train.groupby("month_number")["era5_temperature_c"].mean()
+    month_only = test["month_number"].map(monthly_era5_mean)
+
     actual = test["era5_temperature_c"]
     predictions = {
         "Raw ACCESS-CM2": test["model_temperature_c"],
         "Monthly bias correction": corrected,
         "Ridge regression": ridge.predict(test[features]),
+        "ERA5 month-only average": month_only,
     }
 
     print(f"\nTraining months: {len(train)} | Test months: {len(test)}")
@@ -72,6 +76,22 @@ def main():
         error = mean_absolute_error(actual, predicted)
         print(f"{method:<25} {error:.3f} °C")
 
+    errors = pd.DataFrame({
+        method: predicted - actual
+        for method, predicted in predictions.items()
+    })
+    monthly_bias = errors.groupby(test["month_number"]).mean()
+
+    print("\nMean signed error by calendar month (°C)")
+    print(monthly_bias.round(2).to_string())
+
+    warmer = test[features].copy()
+    warmer["model_temperature_c"] += 1.0
+    ridge_response = ridge.predict(warmer) - predictions["Ridge regression"]
+
+    print("\nResponse to adding 1.0 °C to the model input")
+    print("Monthly bias correction: 1.000 °C")
+    print(f"Ridge regression:        {ridge_response.mean():.3f} °C")
 
 if __name__ == "__main__":
     main()
