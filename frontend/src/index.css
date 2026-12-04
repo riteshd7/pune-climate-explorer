@@ -21,3 +21,14 @@ section {
 section h2 {
   margin-top: 0;
 }
+
+.summary-card {
+  margin-bottom: 20px;
+}
+
+.summary-value {
+  margin: 8px 0;
+  color: #087f75;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
