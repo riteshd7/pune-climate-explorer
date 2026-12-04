@@ -1,8 +1,17 @@
+param(
+    [int]$StartYear = 1991,
+    [int]$EndYear = 2020,
+    [string]$OutputPath = '.\data\processed\access_cm2_baseline_1991_2020.csv'
+)
+
+if ($StartYear -gt $EndYear) {
+    throw 'StartYear must be earlier than or equal to EndYear.'
+}
 $ErrorActionPreference = 'Stop'
 $python = '.\.venv\Scripts\python.exe'
 $nasaBase = 'https://ds.nccs.nasa.gov/thredds/ncss/grid/AMES/NEX/GDDP-CMIP6/ACCESS-CM2'
 
-$baselineRows = foreach ($year in 1991..2020) {
+$baselineRows = foreach ($year in $StartYear..$EndYear) {
     $scenario = if ($year -le 2014) { 'historical' } else { 'ssp245' }
     $stem = "nasa_access_cm2_${scenario}_${year}"
     $daily = ".\data\raw\${stem}.csv"
@@ -43,10 +52,10 @@ $baselineRows = foreach ($year in 1991..2020) {
     }
 }
 
-if ($baselineRows.Count -ne 360) {
-    throw "Expected 360 baseline months. Found $($baselineRows.Count)."
+$expectedMonths = ($EndYear - $StartYear + 1) * 12
+if ($baselineRows.Count -ne $expectedMonths) {
+    throw "Expected $expectedMonths months. Found $($baselineRows.Count)."
 }
 
-$output = '.\data\processed\access_cm2_baseline_1991_2020.csv'
-$baselineRows | Export-Csv -Path $output -NoTypeInformation -Encoding ascii
-Write-Host "Saved $($baselineRows.Count) baseline months to $output"
+$baselineRows | Export-Csv -Path $OutputPath -NoTypeInformation -Encoding ascii
+Write-Host "Saved $($baselineRows.Count) months to $OutputPath"
