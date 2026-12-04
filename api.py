@@ -8,13 +8,7 @@ app = FastAPI(title="Pune Climate Explorer")
 
 @app.get("/api/projections/annual")
 def annual_projections():
-    with psycopg.connect(
-        host="localhost",
-        port=5433,
-        dbname="pune_climate",
-        user="postgres",
-        password=os.environ["PUNE_DB_PASSWORD"],
-    ) as connection:
+    with psycopg.connect(os.environ["DATABASE_URL"]) as connection:
         rows = connection.execute(
             """
             SELECT
