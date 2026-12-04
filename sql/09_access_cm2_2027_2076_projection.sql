@@ -1,3 +1,4 @@
+CREATE OR REPLACE VIEW pune_monthly_projection AS
 WITH era5_baseline AS (
     SELECT
         EXTRACT(MONTH FROM month_start) AS month_number,
@@ -44,5 +45,8 @@ JOIN era5_baseline AS era5
 WHERE future.model_name = 'ACCESS-CM2'
   AND future.scenario = 'ssp245'
   AND future.month_start >= DATE '2027-01-01'
-  AND future.month_start < DATE '2077-01-01'
-ORDER BY future.month_start;
+  AND future.month_start < DATE '2077-01-01';
+  
+SELECT *
+FROM pune_monthly_projection
+ORDER BY month_start;
