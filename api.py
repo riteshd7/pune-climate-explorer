@@ -1,10 +1,15 @@
+from fastapi.middleware.cors import CORSMiddleware
 import os
 
 import psycopg
 from fastapi import FastAPI
 
 app = FastAPI(title="Pune Climate Explorer")
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://pune-climate-explorer-2.onrender.com"],
+    allow_methods=["GET"],
+)
 
 @app.get("/api/projections/annual")
 def annual_projections():
