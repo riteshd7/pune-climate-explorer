@@ -18,7 +18,7 @@ export default function App() {
 
     async function loadProjections() {
       try {
-        const response = await fetch('/api/projections/annual', {
+        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL || ''}/api/projections/annual`, {
           signal: controller.signal,
         })
         if (!response.ok) {
