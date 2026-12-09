@@ -46,13 +46,50 @@ Choose one way to populate the database. A PostgreSQL backup reproduces the data
 
 ### Option B: Rebuild from monthly climate data
 
-1. **Gather the inputs.** Obtain monthly historical temperatures for the 1991–2020 baseline and ACCESS-CM2 SSP2-4.5 monthly projections covering the required calibration and future periods. Use the original location selection, model run, variables, and units when reproducing the published chart.
+1. **Gather the inputs.** The 1991–2020 historical baseline came from the Copernicus Climate Data Store dataset `reanalysis-era5-land-monthly-means`. The saved NetCDF contains monthly averaged 2 m temperature (`t2m`) in Kelvin from January 1991 through December 2020. The returned grid spans 18.3–18.8°N and 73.6–74.1°E. The extractor selects the grid point nearest to 18.52°N, 73.86°E, which is 18.50°N, 73.90°E in that file. The exact submitted area bounds and download options remain unverified. For the model series, use the ACCESS-CM2 baseline and SSP2-4.5 future inputs described in `build_model_baseline.ps1`. [Copernicus ERA5-Land monthly averaged data](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means?tab=download)
 2. **Prepare the data.** Select the Pune location or grid cell, normalize dates and temperature units, and check for duplicated or missing months. If an input uses Kelvin, convert it to Celsius by subtracting 273.15.
 3. **Load PostgreSQL.** Create the tables using the project's schema and import the matching columns into `public.historical_monthly` and `public.climate_model_monthly`. Confirm coverage for both the baseline and future periods before calculating annual values.
 4. **Create the SQL views in dependency order.** The project has a monthly calibration view, a monthly projection view, and the `public.pune_annual_projection` view. Use the project's SQL definitions for the actual calibration, unit handling, and aggregation. A general implementation would compare model and historical temperatures by calendar month over a shared reference period, apply the resulting corrections to the future months, and aggregate the adjusted values by year. The specific correction formula and month weighting affect the final values.
 5. **Validate the outputs.** Check there is one annual value per year from 2027 through 2076 and that the 2057–2076 summary covers 20 years.
 
 The annual temperature change is expressed as **projected annual temperature minus the historical baseline temperature**. The summary shows the mean projected temperature and mean change for the final 20 years. Exact raw-data reproduction requires the dataset identifiers, download settings, preprocessing steps, table schemas, and view definitions used for the published results.
+
+## Run the local city batch
+
+`cities.csv` lists 50 cities, including the Pune, Mumbai, and Delhi pilot. The manifest preserves the pilot coordinates and uses GeoNames populated-place coordinates for the additional cities. The report records the actual grid cell selected from each dataset. [GeoNames Gazetteer](https://download.geonames.org/export/dump/)
+
+```powershell
+.\.venv\Scripts\python.exe batch_projections.py
+```
+
+The runner uses the existing Pune inputs under `data/raw/`, downloads missing NASA point CSVs to a local cache, and saves the published Pune API response for comparison. The report at `data/processed/city_batch/batch_report.json` contains annual values, source coverage, duplicate city-years, missing temperatures or changes, shared model cells, and the Pune API comparison. Use `--offline` to work from local files and the cached API response. The runner completes the pilot and checks Pune against the API before processing additional cities.
+
+For all 50 cities, request one ERA5-Land monthly averaged reanalysis file from the CDS link above. Select **2m temperature**, all 12 months of **1991–2020**, **00:00**, and **unarchived NetCDF**. Use a sub-region with **north 34.5, west 69.4, south 8.2, east 95.3**. Save the file as `data/raw/era5_land_india_1991_2020.nc` or pass its path with `--era5-shared`. The runner will continue to prefer existing city files. For example, copy the verified Mumbai and Delhi files to `data/raw/era5_land_mumbai_1991_2020.nc` and `data/raw/era5_land_delhi_1991_2020.nc`, or use `--era5 "mumbai=C:\path\to\mumbai.nc" --era5 "delhi=C:\path\to\delhi.nc"`.
+
+To automate the single regional download, sign in and accept the dataset terms on the CDS site. Configure the CDS API client outside the repository and keep the credentials there. [CDS API setup](https://cds.climate.copernicus.eu/how-to-api)
+
+```powershell
+.\.venv\Scripts\python.exe download_era5_india.py --show-request
+.\.venv\Scripts\python.exe download_era5_india.py
+```
+
+The first command prints the request without submitting it. The second downloads the NetCDF, or reuses it if it is already present, and checks all city points for 360 valid months. For per-city acquisition, run the batch with `--download-era5`.
+
+If an ERA5-Land cell is masked for the entire baseline, run the batch with `--nearest-valid-era5` to use the nearest cell with all 360 months within 0.3° of the city in both axes. The report records the masked cell, replacement cell, and distance from the city. This option keeps the model grid selection tied to the original city coordinates.
+
+## Regenerate the Excel workbook
+
+From the repository root in PowerShell, use the completed batch report at `data/processed/city_batch/batch_report.json` and the ERA5-Land NetCDF files referenced by it. The export uses the existing projections and computes annual baseline temperatures from the selected historical grid cells. It makes no network requests.
+
+```powershell
+# One-time installation into the project environment
+.\.venv\Scripts\python.exe -m pip install "openpyxl>=3.1,<4"
+
+# Generate and verify the workbook
+.\.venv\Scripts\python.exe export_climate_workbook.py
+```
+
+The script writes `output/india_climate_projections_2027_2076.xlsx` with **Annual Projections**, **Warming by City**, and **Methodology**. It reopens the workbook in Python and checks the sheet names, filters, frozen headers, numeric temperature cells, 2,500 annual records, 50 city summaries, and Pune's **+2.80 °C** mean warming and **27.00 °C** mean projected temperature for 2057–2076. Close the workbook in Excel before regenerating it.
 
 ## Run the API locally
 

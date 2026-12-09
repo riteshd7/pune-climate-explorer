@@ -1,0 +1,51 @@
+city_id,name,state,latitude,longitude
+pune,Pune,Maharashtra,18.52,73.86
+mumbai,Mumbai,Maharashtra,19.076,72.8777
+delhi,Delhi,Delhi,28.6139,77.209
+chandigarh,Chandigarh,Chandigarh,30.73629,76.7884
+amritsar,Amritsar,Punjab,31.62234,74.87534
+shimla,Shimla,Himachal Pradesh,31.10442,77.16662
+dehradun,Dehradun,Uttarakhand,30.32443,78.03392
+srinagar,Srinagar,Jammu and Kashmir,34.08565,74.80555
+jammu,Jammu,Jammu and Kashmir,32.73528,74.86167
+leh,Leh,Ladakh,34.16504,77.58402
+lucknow,Lucknow,Uttar Pradesh,26.83928,80.92313
+nashik,Nashik,Maharashtra,19.99727,73.79096
+nagpur,Nagpur,Maharashtra,21.14631,79.08491
+ahmedabad,Ahmedabad,Gujarat,23.02579,72.58727
+bhuj,Bhuj,Gujarat,23.25397,69.66928
+jaipur,Jaipur,Rajasthan,26.91962,75.78781
+panaji,Panaji,Goa,15.49574,73.82624
+bhopal,Bhopal,Madhya Pradesh,23.25469,77.40289
+indore,Indore,Madhya Pradesh,22.71792,75.8333
+gwalior,Gwalior,Madhya Pradesh,26.22983,78.17337
+jabalpur,Jabalpur,Madhya Pradesh,23.16697,79.95006
+raipur,Raipur,Chhattisgarh,21.23333,81.63333
+jagdalpur,Jagdalpur,Chhattisgarh,19.08136,82.02131
+bengaluru,Bengaluru,Karnataka,12.97194,77.59369
+mangaluru,Mangaluru,Karnataka,12.91723,74.85603
+mysuru,Mysuru,Karnataka,12.29791,76.63925
+chennai,Chennai,Tamil Nadu,13.08784,80.27847
+coimbatore,Coimbatore,Tamil Nadu,11.00555,76.96612
+madurai,Madurai,Tamil Nadu,9.919,78.11953
+kochi,Kochi,Kerala,9.93988,76.26022
+thiruvananthapuram,Thiruvananthapuram,Kerala,8.4855,76.94924
+hyderabad,Hyderabad,Telangana,17.38405,78.45636
+visakhapatnam,Visakhapatnam,Andhra Pradesh,17.68009,83.20161
+vijayawada,Vijayawada,Andhra Pradesh,16.50745,80.6466
+kolkata,Kolkata,West Bengal,22.56263,88.36304
+siliguri,Siliguri,West Bengal,26.71004,88.42851
+patna,Patna,Bihar,25.59408,85.13563
+gaya,Gaya,Bihar,24.79686,85.00385
+ranchi,Ranchi,Jharkhand,23.34316,85.3094
+bhubaneswar,Bhubaneswar,Odisha,20.27241,85.83385
+puri,Puri,Odisha,19.79825,85.82494
+guwahati,Guwahati,Assam,26.1844,91.7458
+dibrugarh,Dibrugarh,Assam,27.47989,94.90837
+shillong,Shillong,Meghalaya,25.56892,91.88313
+gangtok,Gangtok,Sikkim,27.32574,88.61216
+itanagar,Itanagar,Arunachal Pradesh,27.08694,93.60987
+kohima,Kohima,Nagaland,25.67467,94.11099
+imphal,Imphal,Manipur,24.80805,93.9442
+aizawl,Aizawl,Mizoram,23.72894,92.71791
+agartala,Agartala,Tripura,23.83605,91.27939
